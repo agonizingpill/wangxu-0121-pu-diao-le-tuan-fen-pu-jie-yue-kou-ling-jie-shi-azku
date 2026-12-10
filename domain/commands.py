@@ -1,5 +1,5 @@
 """CLI and HTTP command table for 谱调 · 乐团分谱借阅口令解释."""
-from domain import venues, dictionaries, rehearsals, requests, dispatches
+from domain import venues, dictionaries, rehearsals, requests, dispatches, reconciliation
 
 ALL = ("viewer", "operator", "admin")
 TEAM = ("operator", "admin")
@@ -31,6 +31,16 @@ OPERATIONS = {
     'history-dispatch': (dispatches.history, TEAM),
     'withdraw-dispatch': (dispatches.withdraw, ADMIN),
     'list-dispatch': (dispatches.available, ALL),
+    # 交班对账台账：登记/核实/存疑/认领为操作类写操作，查询对所有角色开放。
+    'register-receipt': (reconciliation.register, TEAM),
+    'verify-receipt': (reconciliation.verify, TEAM),
+    'dispute-receipt': (reconciliation.dispute, TEAM),
+    'claim-receipt': (reconciliation.claim, TEAM),
+    'locate-receipt': (reconciliation.locate, ALL),
+    'recon-ledger': (reconciliation.ledger, ALL),
+    'recon-handoff': (reconciliation.handoff, TEAM),
+    'recon-handoff-report': (reconciliation.handoff_report, ALL),
+    'recon-handoffs': (reconciliation.handoffs, ALL),
 }
 
 # Reads and policy-sensitive outcomes observe the newest upstream versions.
@@ -59,6 +69,15 @@ NO_REPLAY = frozenset({
     'history-dispatch',
     'withdraw-dispatch',
     'list-dispatch',
+    'register-receipt',
+    'verify-receipt',
+    'dispute-receipt',
+    'claim-receipt',
+    'locate-receipt',
+    'recon-ledger',
+    'recon-handoff',
+    'recon-handoff-report',
+    'recon-handoffs',
 })
 
 

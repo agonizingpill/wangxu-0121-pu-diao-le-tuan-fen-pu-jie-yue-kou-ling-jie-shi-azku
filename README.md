@@ -11,6 +11,10 @@
 | 排练场次 | `rehearsal` | day, section, request | rank, score |
 | 取谱请求 | `request` | performer, rehearsal_key, urgency | rank, score |
 | 发谱回执 | `dispatch` | request_key, locker, delivered | rank, score |
+| 回执登记 | `register-receipt` | volume_ref, receipt_ref, order_ref | status, order_ref |
+| 交班对账 | `verify-receipt` / `dispute-receipt` / `claim-receipt` | volume_ref, receipt_ref[, order_ref] | status, order_ref |
+| 整册对账 | `recon-ledger` | volume_ref | counts_by_order, unclaimed, entries |
+| 交班水位 | `recon-handoff` / `recon-handoff-report` | volume_ref / handoff_id | at_seq, unclaimed, entries |
 
 首次启动需要 Python 3.11.2，无需安装依赖。数据库默认写到 `data/service.sqlite3`。
 
@@ -28,7 +32,7 @@ HTTP 的 `POST /session` 接收 `role` 与 `password`，业务指令由 `POST /c
 
 每个业务命令都有 `inspect-`、`history-`、`withdraw-` 和 `list-` 对应入口。首次登记使用 0 版；更新携带 `expected_revision`。查询会逐层核对发布或撤回记录。只有管理角色可撤回记录，历史读取限于操作和管理角色。
 
-运行说明见 [HTTP 命令](docs/http.md)、[持久化](docs/persistence.md)、[业务操作](docs/workflow.md)。采用 MIT 许可证。
+运行说明见 [HTTP 命令](docs/http.md)、[持久化](docs/persistence.md)、[业务操作](docs/workflow.md)、[交班对账台账](docs/reconciliation.md)。采用 MIT 许可证。
 
 
 ## 在线接口

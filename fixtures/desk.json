@@ -1,0 +1,35 @@
+{
+  "venues": {
+    "ref": "hall-river",
+    "city": "嘉禾",
+    "seats": 420
+  },
+  "dictionaries": {
+    "ref": "alto-cn",
+    "surface": "中音谱",
+    "transposition": 0,
+    "venue_key": "hall-river",
+    "venues": "hall-river"
+  },
+  "rehearsals": {
+    "ref": "r-20261210",
+    "day": "2026-12-10",
+    "section": "alto",
+    "request": "中音谱",
+    "dictionaries": "alto-cn"
+  },
+  "requests": {
+    "ref": "take-001",
+    "performer": "林笛",
+    "rehearsal_key": "r-20261210",
+    "urgency": 7,
+    "rehearsals": "r-20261210"
+  },
+  "dispatches": {
+    "ref": "dispatch-001",
+    "request_key": "take-001",
+    "locker": "B-17",
+    "delivered": true,
+    "requests": "take-001"
+  }
+}
